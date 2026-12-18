@@ -5,10 +5,11 @@
   <title>{% block title %}SMART LOAN AI{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/banking.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/premium.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
-<nav class="top-nav"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">S</span><span>SMART LOAN AI<small>INDIA LOAN COMPARISON</small></span></a><button class="nav-toggle" data-nav-toggle>☰</button><div class="nav-links" data-nav-links><a href="{{ url_for('banks') }}">Explore banks</a><a href="{{ url_for('compare') }}">Compare loans</a><a href="{{ url_for('emi_calculator') }}">EMI calculator</a>{% if current_user.is_authenticated %}<a href="{{ url_for('dashboard') if current_user.role != 'admin' else url_for('admin_dashboard') }}">Dashboard</a><a href="{{ url_for('logout') }}">Sign out</a>{% else %}<a href="{{ url_for('login') }}">Sign in</a><a class="nav-cta" href="{{ url_for('register') }}">Create account</a>{% endif %}</div></nav>
+<nav class="top-nav"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">SL</span><span>SMART LOAN AI<small>INDIA LOAN INTELLIGENCE</small></span></a><button class="nav-toggle" data-nav-toggle aria-label="Open navigation">☰</button><div class="nav-links" data-nav-links><a href="{{ url_for('banks') }}">Banks</a><a href="{{ url_for('compare') }}">Compare</a><a href="{{ url_for('emi_calculator') }}">EMI Studio</a>{% if current_user.is_authenticated %}<a href="{{ url_for('dashboard') if current_user.role != 'admin' else url_for('admin_dashboard') }}">Dashboard</a><a href="{{ url_for('logout') }}">Sign out</a>{% else %}<a href="{{ url_for('login') }}">Sign in</a><a class="nav-cta" href="{{ url_for('register') }}">Get started</a>{% endif %}</div></nav>
 {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
 {% block body %}{% endblock %}
 <footer class="footer"><div><strong>SMART LOAN AI</strong><p>Educational Indian banking information platform.</p></div><p>Rates must be verified from official bank sources. This platform does not approve loans or guarantee eligibility.</p></footer>
