@@ -1,8 +1,12 @@
 # SMART LOAN AI – India
 
-SMART LOAN AI is a premium, educational multi-bank loan discovery and comparison platform built for Indian financial institutions. It allows users to explore banks and loan products, calculate EMI, review eligibility criteria, compare estimated repayment costs, save financial profiles, and access administrator-managed loan information.
+> An educational Indian multi-bank loan discovery and comparison platform for exploring loan products, calculating EMI, comparing repayment costs, managing financial profiles, and maintaining verified bank information.
 
-> **Educational use only:** This project does not approve loans and does not guarantee eligibility. It must not be used as a real lending or underwriting service.
+## Description
+
+SMART LOAN AI is a premium, full-stack educational fintech platform for Indian financial institutions. It allows users to explore public sector, private sector, and small-finance banks; view loan products and published terms; calculate EMI using the reducing-balance method; compare eligibility and affordability; save financial profiles and comparisons; and view responsible, source-based loan information.
+
+The platform is designed as a B.Tech CSE (AI/ML) final-year project and does **not** approve real loans or predict actual bank decisions. A real bank must independently assess all applications.
 
 ## Project Highlights
 
@@ -32,6 +36,37 @@ SMART LOAN AI is a premium, educational multi-bank loan discovery and comparison
 - Scikit-learn
 - Chart.js
 - HTML5, CSS3, and JavaScript
+
+## Requirements
+
+### Software requirements
+
+- Windows 10 or Windows 11
+- Python 3.10 or later
+- pip package manager
+- VS Code with the Python extension
+- Git and a GitHub account
+- Modern browser such as Chrome, Edge, or Firefox
+
+### Python packages
+
+Installed from `requirements.txt`:
+
+- Flask
+- Flask-SQLAlchemy
+- Flask-Login
+- Flask-WTF
+- Werkzeug
+- Pandas
+- NumPy
+- Scikit-learn
+- FPDF2
+
+### Hardware requirements
+
+- Minimum 4 GB RAM recommended
+- Approximately 500 MB of free disk space for Python, packages, and the project environment
+- Internet access for package installation and optional chart/font resources
 
 ## Folder Structure
 
@@ -211,3 +246,12 @@ Actual interest rates and approval decisions always depend on the individual ban
 ## License
 
 This project is intended for educational and final-year academic use. Confirm applicable terms before using bank names, logos, data, or official application links in a public deployment.
+
+## Requirements
+
+- A modern web browser
+- Internet access for initial setup and bank data verification
+- Basic knowledge of Python and Flask for development customization
+- Familiarity with HTML, CSS, and JavaScript for front-end modifications
+- Understanding of SQL for database management and queries
+- Access to a PostgreSQL server for production deployment
