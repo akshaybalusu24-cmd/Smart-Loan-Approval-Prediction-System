@@ -210,6 +210,24 @@ Main database models:
 - `CustomerProfile`
 - `SavedComparison`
 
+## Indian Bank Database
+
+The seeded database currently includes 29 Indian banks:
+
+- 12 public sector banks
+- 14 private sector banks
+- 3 small-finance banks
+
+Each bank record stores:
+
+- Bank name and abbreviation
+- Bank category
+- Registered headquarters location
+- Official bank website
+- Any administrator-added loan products
+
+The application does not invent interest rates or assume that every bank offers every loan product. Loan products and published rates appear only after an administrator adds and verifies them with a source URL.
+
 ## Running Tests
 
 ```powershell

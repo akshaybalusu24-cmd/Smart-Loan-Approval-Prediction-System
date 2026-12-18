@@ -6,6 +6,7 @@ from flask import Flask, flash, jsonify, redirect, render_template, request, sen
 from flask_login import LoginManager, current_user, login_required, login_user, logout_user
 from flask_wtf import CSRFProtect
 from fpdf import FPDF
+from sqlalchemy import or_
 
 from config import Config
 from engine import calculate_emi, build_comparison
@@ -137,7 +138,10 @@ def banks():
     search = request.args.get("search", "").strip()
     query = Bank.query
     if category:
-        query = query.filter_by(category=category)
+        if category == "Private / Small Finance Bank":
+            query = query.filter(or_(Bank.category == "Private Sector Bank", Bank.category == "Small Finance Bank"))
+        else:
+            query = query.filter_by(category=category)
     if search:
         query = query.filter(Bank.name.ilike("%" + search + "%"))
     return render_template("banks.html", banks=query.order_by(Bank.name).all())

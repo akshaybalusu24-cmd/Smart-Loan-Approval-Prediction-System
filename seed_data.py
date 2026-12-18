@@ -1,17 +1,39 @@
 from models import Bank
 
-PUBLIC_BANKS = [
-    "State Bank of India", "Bank of Baroda", "Punjab National Bank", "Canara Bank",
-    "Union Bank of India", "Bank of India", "Indian Bank", "Central Bank of India",
-    "UCO Bank", "Bank of Maharashtra", "Indian Overseas Bank", "Punjab & Sind Bank",
-]
+BANKS = {
+    "State Bank of India": ("Public Sector Bank", "SBI", "Mumbai, Maharashtra", "https://sbi.co.in"),
+    "Bank of Baroda": ("Public Sector Bank", "BOB", "Vadodara, Gujarat", "https://www.bankofbaroda.in"),
+    "Punjab National Bank": ("Public Sector Bank", "PNB", "New Delhi, Delhi", "https://www.pnbindia.in"),
+    "Canara Bank": ("Public Sector Bank", "Canara", "Bengaluru, Karnataka", "https://canarabank.com"),
+    "Union Bank of India": ("Public Sector Bank", "Union", "Mumbai, Maharashtra", "https://www.unionbankofindia.co.in"),
+    "Bank of India": ("Public Sector Bank", "BOI", "Mumbai, Maharashtra", "https://www.bankofindia.co.in"),
+    "Indian Bank": ("Public Sector Bank", "Indian", "Chennai, Tamil Nadu", "https://www.indianbank.in"),
+    "Central Bank of India": ("Public Sector Bank", "CBI", "Mumbai, Maharashtra", "https://www.centralbankofindia.co.in"),
+    "UCO Bank": ("Public Sector Bank", "UCO", "Kolkata, West Bengal", "https://www.ucobank.com"),
+    "Bank of Maharashtra": ("Public Sector Bank", "BOM", "Pune, Maharashtra", "https://bankofmaharashtra.in"),
+    "Indian Overseas Bank": ("Public Sector Bank", "IOB", "Chennai, Tamil Nadu", "https://www.iob.in"),
+    "Punjab & Sind Bank": ("Public Sector Bank", "PSB", "New Delhi, Delhi", "https://punjabandsindbank.co.in"),
+    "HDFC Bank": ("Private Sector Bank", "HDFC", "Mumbai, Maharashtra", "https://www.hdfcbank.com"),
+    "ICICI Bank": ("Private Sector Bank", "ICICI", "Mumbai, Maharashtra", "https://www.icicibank.com"),
+    "Axis Bank": ("Private Sector Bank", "Axis", "Mumbai, Maharashtra", "https://www.axisbank.com"),
+    "Kotak Mahindra Bank": ("Private Sector Bank", "Kotak", "Mumbai, Maharashtra", "https://www.kotak.com"),
+    "IDFC FIRST Bank": ("Private Sector Bank", "IDFC", "Mumbai, Maharashtra", "https://www.idfcfirstbank.com"),
+    "Federal Bank": ("Private Sector Bank", "Federal", "Aluva, Kerala", "https://www.federalbank.co.in"),
+    "IndusInd Bank": ("Private Sector Bank", "IndusInd", "Mumbai, Maharashtra", "https://www.indusind.com"),
+    "Yes Bank": ("Private Sector Bank", "YES", "Mumbai, Maharashtra", "https://www.yesbank.in"),
+    "South Indian Bank": ("Private Sector Bank", "SIB", "Thrissur, Kerala", "https://www.southindianbank.com"),
+    "Karnataka Bank": ("Private Sector Bank", "KBL", "Mangaluru, Karnataka", "https://karnatakabank.com"),
+    "RBL Bank": ("Private Sector Bank", "RBL", "Mumbai, Maharashtra", "https://www.rblbank.com"),
+    "Bandhan Bank": ("Private Sector Bank", "Bandhan", "Kolkata, West Bengal", "https://bandhanbank.com"),
+    "City Union Bank": ("Private Sector Bank", "CUB", "Kumbakonam, Tamil Nadu", "https://www.cityunionbank.com"),
+    "DCB Bank": ("Private Sector Bank", "DCB", "Mumbai, Maharashtra", "https://www.dcbbank.com"),
+    "AU Small Finance Bank": ("Small Finance Bank", "AU", "Jaipur, Rajasthan", "https://www.aubank.in"),
+    "Equitas Small Finance Bank": ("Small Finance Bank", "Equitas", "Chennai, Tamil Nadu", "https://www.equitasbank.com"),
+    "Ujjivan Small Finance Bank": ("Small Finance Bank", "Ujjivan", "Bengaluru, Karnataka", "https://www.ujjivansfb.in"),
+}
 
-PRIVATE_BANKS = [
-    "HDFC Bank", "ICICI Bank", "Axis Bank", "Kotak Mahindra Bank", "IDFC FIRST Bank",
-    "Federal Bank", "IndusInd Bank", "Yes Bank", "South Indian Bank", "Karnataka Bank",
-    "RBL Bank", "Bandhan Bank", "City Union Bank", "DCB Bank", "AU Small Finance Bank",
-    "Equitas Small Finance Bank", "Ujjivan Small Finance Bank",
-]
+PUBLIC_BANKS = [name for name, data in BANKS.items() if data[0] == "Public Sector Bank"]
+PRIVATE_BANKS = [name for name, data in BANKS.items() if data[0] != "Public Sector Bank"]
 
 LOAN_TYPES = [
     "Personal Loan", "Home Loan", "Education Loan", "Vehicle Loan", "Car Loan",
@@ -21,11 +43,19 @@ LOAN_TYPES = [
 
 
 def seed_banks(db):
-    if Bank.query.count():
-        return
-
-    for name in PUBLIC_BANKS:
-        db.session.add(Bank(name=name, short_name=name, category="Public Sector Bank"))
-    for name in PRIVATE_BANKS:
-        db.session.add(Bank(name=name, short_name=name, category="Private / Small Finance Bank"))
+    for name, (category, short_name, headquarters, official_url) in BANKS.items():
+        bank = Bank.query.filter_by(name=name).first()
+        if bank:
+            bank.category = category
+            bank.short_name = short_name
+            bank.headquarters = headquarters
+            bank.official_url = official_url
+        else:
+            db.session.add(Bank(
+                name=name,
+                short_name=short_name,
+                category=category,
+                headquarters=headquarters,
+                official_url=official_url,
+            ))
     db.session.commit()
