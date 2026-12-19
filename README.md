@@ -203,6 +203,19 @@ The startup database includes 29 source-linked Home Loan records:
 
 The platform must not treat published ranges or illustrative rates as guaranteed offers. Actual rates depend on the applicant profile and bank policy.
 
+### Complete educational loan catalog
+
+The database includes an educational example record for all 14 supported loan categories across all 29 banks. These example records contain:
+
+- Illustrative interest ranges
+- Illustrative loan limits
+- Illustrative repayment tenure
+- Example monthly-income and credit-score rules
+- Example processing, collateral and document information
+- A visible `Educational example — verification required` status
+
+Axis and ICICI Home Loan records include limited source-linked public information. All remaining ranges and offers are demonstrations and must not be presented as guaranteed bank terms.
+
 ## Database
 
 SQLite is used for local development and is stored in:

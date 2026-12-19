@@ -140,15 +140,29 @@ def seed_home_loans(db):
                 "bank_id": bank.id,
                 "loan_type": "Home Loan",
                 "product_name": f"{bank.name} Home Loan",
-                "interest_type": "Profile-dependent",
-                "processing_fee": "Verification required",
-                "collateral": "Typically secured by residential property; verify product terms",
-                "documents_required": "Bank may require identity, address, income and property documents",
-                "special_offers": "None verified",
+                "min_rate": 8.5,
+                "max_rate": 10.5,
+                "interest_type": "Floating (illustrative example)",
+                "min_amount": 300000,
+                "max_amount": 100000000,
+                "min_tenure": 12,
+                "max_tenure": 360,
+                "min_monthly_income": 25000,
+                "min_credit_score": 700,
+                "employment_requirements": "Salaried or self-employed applicants; profile-specific eligibility",
+                "min_age": 21,
+                "max_age": 65,
+                "processing_fee": "Educational example: up to 0.50%–1.00% of loan amount; verify with bank",
+                "documentation_charges": "Educational example: property and legal charges may apply",
+                "foreclosure_charges": "Example terms; verify actual floating/fixed-rate conditions",
+                "prepayment_conditions": "Educational example; verify bank policy",
+                "collateral": "Residential property is normally required as security",
+                "documents_required": "Identity proof, address proof, income proof and property documents",
+                "special_offers": "No offer has been officially verified; this is an illustrative example",
                 "product_url": bank.official_url,
                 "application_url": bank.official_url,
                 "source_url": bank.official_url,
-                "verification_status": "Rate verification required",
+                "verification_status": "Educational example — verification required",
                 "last_verified": None,
             }
 
@@ -162,5 +176,68 @@ def seed_home_loans(db):
         else:
             cleaned = {key: value for key, value in values.items() if key not in ("status",)}
             db.session.add(LoanProduct(**cleaned))
+
+    db.session.commit()
+
+
+def seed_example_loan_catalog(db):
+    """Create clearly marked educational examples for remaining loan categories."""
+    example_terms = {
+        "Personal Loan": (10.5, 21.0, 50000, 4000000, 12, 84, 25000, 700),
+        "Home Loan": (8.5, 12.0, 300000, 100000000, 12, 360, 25000, 700),
+        "Education Loan": (7.5, 15.0, 50000, 10000000, 12, 180, 20000, 650),
+        "Vehicle Loan": (8.5, 16.0, 100000, 5000000, 12, 84, 25000, 700),
+        "Car Loan": (8.5, 15.0, 100000, 5000000, 12, 84, 25000, 700),
+        "Two-Wheeler Loan": (9.5, 18.0, 25000, 500000, 12, 60, 15000, 650),
+        "Business Loan": (11.0, 24.0, 100000, 7500000, 12, 84, 30000, 700),
+        "MSME Loan": (8.5, 16.0, 100000, 10000000, 12, 120, 25000, 680),
+        "Gold Loan": (7.5, 14.0, 10000, 5000000, 1, 36, 0, 0),
+        "Loan Against Property": (9.0, 15.0, 500000, 10000000, 12, 180, 30000, 700),
+        "Loan Against Fixed Deposit": (6.5, 11.0, 10000, 10000000, 1, 84, 0, 0),
+        "Agricultural Loan": (4.0, 12.0, 25000, 5000000, 12, 120, 0, 0),
+        "Working Capital Loan": (9.5, 20.0, 100000, 10000000, 3, 36, 30000, 680),
+        "Loan Against Securities": (9.0, 14.0, 100000, 10000000, 1, 36, 25000, 700),
+    }
+
+    for bank in Bank.query.order_by(Bank.name).all():
+        for loan_type, terms in example_terms.items():
+            existing = LoanProduct.query.filter_by(bank_id=bank.id, loan_type=loan_type).first()
+            if existing:
+                continue
+
+            min_rate, max_rate, min_amount, max_amount, min_tenure, max_tenure, min_income, min_score = terms
+            collateral = "Usually not required"
+            if loan_type in ("Home Loan", "Loan Against Property", "Gold Loan", "Loan Against Fixed Deposit", "Loan Against Securities", "Agricultural Loan"):
+                collateral = "Usually secured by property, gold, deposit, securities or eligible assets"
+
+            db.session.add(LoanProduct(
+                bank_id=bank.id,
+                loan_type=loan_type,
+                product_name=f"{bank.name} {loan_type} - Example",
+                min_rate=min_rate,
+                max_rate=max_rate,
+                interest_type="Illustrative fixed/floating range",
+                min_amount=min_amount,
+                max_amount=max_amount,
+                min_tenure=min_tenure,
+                max_tenure=max_tenure,
+                min_monthly_income=min_income or None,
+                min_credit_score=min_score or None,
+                employment_requirements="Example eligibility; verify salaried, self-employed or borrower requirements",
+                min_age=18,
+                max_age=65,
+                processing_fee="Educational example; official published fee must be verified",
+                documentation_charges="Educational example; actual bank and statutory charges may apply",
+                foreclosure_charges="Educational example; verify prepayment, foreclosure and lock-in terms",
+                prepayment_conditions="Example conditions only; actual terms vary by product",
+                collateral=collateral,
+                documents_required="Identity proof, address proof, income documents and product-specific documents",
+                special_offers="No special offer is verified; this is an educational example",
+                product_url=bank.official_url,
+                application_url=bank.official_url,
+                source_url=bank.official_url,
+                verification_status="Educational example — verification required",
+                last_verified=None,
+            ))
 
     db.session.commit()

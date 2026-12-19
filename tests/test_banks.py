@@ -34,3 +34,14 @@ def test_home_loan_products_are_seeded():
     app.config.update(TESTING=True)
     with app.app_context():
         assert LoanProduct.query.filter_by(loan_type="Home Loan").count() == 29
+
+
+def test_all_example_loan_categories_are_seeded():
+    app.config.update(TESTING=True)
+    with app.app_context():
+        assert LoanProduct.query.filter_by(loan_type="Home Loan").count() == 29
+        assert LoanProduct.query.count() >= 406
+
+        personal = LoanProduct.query.filter_by(loan_type="Personal Loan").first()
+        assert personal is not None
+        assert "Educational example" in personal.verification_status
