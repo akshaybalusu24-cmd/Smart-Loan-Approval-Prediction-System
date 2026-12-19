@@ -193,6 +193,16 @@ Administrators can maintain:
 - Verification date
 - Official source and application links
 
+### Seeded Home Loan catalog
+
+The startup database includes 29 source-linked Home Loan records:
+
+- Axis Bank includes published loan limits, maximum tenure, age eligibility and an illustrative CIBIL 751+ floating-rate reference.
+- ICICI Bank includes a ₹10 crore published upper loan limit, 30-year maximum tenure and processing-fee information.
+- Other banks receive a Home Loan record with official-bank source links and clearly marked verification-required fields.
+
+The platform must not treat published ranges or illustrative rates as guaranteed offers. Actual rates depend on the applicant profile and bank policy.
+
 ## Database
 
 SQLite is used for local development and is stored in:

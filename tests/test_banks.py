@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app import app
-from models import Bank
+from models import Bank, LoanProduct
 from seed_data import BANKS
 
 
@@ -28,3 +28,9 @@ def test_bank_directory_route():
     assert response.status_code == 200
     assert b"State Bank of India" in response.data
     assert b"Ujjivan Small Finance Bank" in response.data
+
+
+def test_home_loan_products_are_seeded():
+    app.config.update(TESTING=True)
+    with app.app_context():
+        assert LoanProduct.query.filter_by(loan_type="Home Loan").count() == 29

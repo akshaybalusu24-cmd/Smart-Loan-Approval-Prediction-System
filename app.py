@@ -11,7 +11,7 @@ from sqlalchemy import or_
 from config import Config
 from engine import calculate_emi, build_comparison
 from models import db, User, Bank, LoanProduct, RateHistory, CustomerProfile, SavedComparison
-from seed_data import seed_banks, LOAN_TYPES
+from seed_data import seed_banks, seed_home_loans, LOAN_TYPES
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -67,6 +67,7 @@ with app.app_context():
         admin.set_password("Admin@12345")
         db.session.add(admin)
         db.session.commit()
+    seed_home_loans(db)
 
 
 @app.route("/")
