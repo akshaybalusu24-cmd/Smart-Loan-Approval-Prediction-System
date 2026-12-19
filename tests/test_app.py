@@ -42,3 +42,11 @@ def test_comparison_with_invalid_numbers_is_handled():
     app.config.update(TESTING=True, WTF_CSRF_ENABLED=False)
     response = app.test_client().get("/compare?amount=bad&tenure=bad")
     assert response.status_code == 200
+
+
+def test_empty_comparison_verification_state():
+    app.config.update(TESTING=True, WTF_CSRF_ENABLED=False)
+    response = app.test_client().get("/compare?loan_type=Home%20Loan")
+    assert response.status_code == 200
+    assert b"No verified Home Loan products are available" in response.data
+    assert b"will not display estimated or fake bank offers" in response.data
